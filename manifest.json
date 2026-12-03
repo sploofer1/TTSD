@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "TTSD - TikTok Sticker Downloader",
+  "version": "1.1",
+  "description": "Находит и скачивает стикеры из чата TikTok и картинки из комментариев в оригинальном формате",
+  "permissions": [
+    "storage",
+    "downloads",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "*://*.tiktok.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["*://*.tiktok.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true 
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "TTSD - Скачать стикеры"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}
